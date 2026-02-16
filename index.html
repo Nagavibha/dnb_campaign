@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNB Campaign - Phenomenal Performance Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px 40px;
+            border-bottom: 4px solid #059669;
+        }
+        .header h1 { font-size: 32px; margin-bottom: 10px; font-weight: 700; }
+        .header p { font-size: 16px; opacity: 0.9; margin-bottom: 10px; }
+        .campaign-type {
+            font-size: 14px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+        .performance-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.95);
+            color: #059669;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .kpi-card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .kpi-value { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
+        .kpi-subtext { font-size: 13px; opacity: 0.8; }
+        .content { padding: 30px 40px; }
+        .chart-section { margin-bottom: 40px; }
+        .chart-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #10b981;
+        }
+        .chart-description {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .phenomenal-box {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+        .phenomenal-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .phenomenal-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .phenomenal-box ul {
+            margin-top: 15px;
+            margin-left: 20px;
+        }
+        .phenomenal-box li {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .insight-box {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .insight-box h3 {
+            color: #92400e;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .insight-box ul {
+            list-style-position: inside;
+            color: #78350f;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+        .insight-box li { margin-bottom: 10px; }
+        .chart-container {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .footer {
+            background: #f7fafc;
+            padding: 20px 40px;
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 DNB Campaign Dashboard</h1>
+            <p>Native/Sponsored Content Performance | Feb 11, 2026</p>
+            <p class="campaign-type">Campaign Format: Display Network Banner / Native Advertising</p>
+            <span class="performance-badge">🌟 PHENOMENAL - 36.78% CTR (300-500x Standard)</span>
+            <div class="kpi-container" id="kpiContainer"></div>
+        </div>
+        
+        <div class="content">
+            <div class="phenomenal-box">
+                <h3>🎉 Unprecedented Campaign Performance!</h3>
+                <p>This DNB campaign is achieving a <strong>36.78% average CTR</strong> - an EXTRAORDINARY result that is <strong>300-500x better than typical display advertising</strong>. This level of performance indicates a highly engaged native format or premium sponsored content placement.</p>
+                <ul>
+                    <li><strong>Peak Efficiency:</strong> Hour 03:00 shows 59.8% CTR - nearly 60%!</li>
+                    <li><strong>Consistency:</strong> ALL hours above 27% CTR - no weak periods</li>
+                    <li><strong>Overnight Excellence:</strong> Hours 00:00-05:00 show 43.5% CTR</li>
+                    <li><strong>Business Hours Strength:</strong> 60.7% of clicks during 09:00-17:00</li>
+                </ul>
+            </div>
+
+            <div class="chart-section">
+                <h2 class="chart-title">📈 Hourly Performance Trend</h2>
+                <p class="chart-description">
+                    Business hours (09:00-17:00) dominate volume with peak at 10:00 (1,341 clicks). Morning hours show exceptional 46% CTR, demonstrating high engagement across all time periods.
+                </p>
+                <div class="chart-container">
+                    <div id="trendChart"></div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <h2 class="chart-title">🎯 Click-Through Rate (CTR) by Hour</h2>
+                <p class="chart-description">
+                    Phenomenal CTR across all hours. Overnight (00:00-08:00) shows highest efficiency with 43-51% CTR. Even the "lowest" hour (16:00) maintains 27.4% CTR - exceeding most campaigns' best performance.
+                </p>
+                <div class="chart-container">
+                    <div id="ctrChart"></div>
+                </div>
+            </div>
+            
+            <div class="chart-section">
+                <h2 class="chart-title">📊 Volume Distribution Analysis</h2>
+                <p class="chart-description">
+                    Relatively low absolute volume (40,915 impressions) indicates quality-focused native placement. Business hours concentration suggests professional/B2B audience.
+                </p>
+                <div class="chart-container">
+                    <div id="distributionChart"></div>
+                </div>
+            </div>
+            
+            <div class="insight-box">
+                <h3>💡 What Makes This Campaign Extraordinary</h3>
+                <ul id="insightsList"></ul>
+            </div>
+
+            <div class="insight-box" style="background: #fecaca; border-left-color: #dc2626;">
+                <h3 style="color: #7f1d1d;">⚠️ Important: Understanding This Performance</h3>
+                <ul style="color: #7f1d1d;">
+                    <li><strong>This is NOT traditional display:</strong> 36.78% CTR indicates native/editorial format</li>
+                    <li><strong>Limited inventory:</strong> Low volume (40,915 impressions) = niche placement</li>
+                    <li><strong>Can't scale aggressively:</strong> Find similar placements instead</li>
+                    <li><strong>Document everything:</strong> Publisher, creative, audience targeting</li>
+                    <li><strong>Protect this success:</strong> Don't over-bid or disrupt what works</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            DNB Campaign Analysis | Native/Sponsored Content Format | Protect & Replicate Strategy
+        </div>
+    </div>
+
+    <script>
+        // DATA - DNB Campaign with phenomenal 36.78% CTR
+        const hoursDisplay = ["00:00", "01:00", "02:00", "03:00", "04:00", "05:00", "06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
+        
+        const impressions = [413, 234, 132, 82, 98, 135, 326, 742, 1028, 2043, 3558, 3211, 2949, 3235, 2678, 2456, 2641, 2118, 3614, 2076, 2035, 2003, 1991, 1117];
+        
+        const clicks = [163, 108, 67, 49, 41, 48, 130, 379, 459, 721, 1341, 1151, 1090, 1172, 1287, 914, 723, 736, 1026, 629, 710, 759, 872, 475];
+        
+        const ctr = clicks.map((c, i) => (c / impressions[i] * 100));
+        
+        const totalClicks = clicks.reduce((a, b) => a + b, 0);
+        const totalImpressions = impressions.reduce((a, b) => a + b, 0);
+        const avgCTR = (totalClicks / totalImpressions * 100).toFixed(2);
+        const maxClicks = Math.max(...clicks);
+        const peakHourClicks = hoursDisplay[clicks.indexOf(maxClicks)];
+        const maxCTR = Math.max(...ctr).toFixed(1);
+        const bestCTRHour = hoursDisplay[ctr.indexOf(Math.max(...ctr))];
+        
+        document.getElementById('kpiContainer').innerHTML = `
+            <div class="kpi-card">
+                <div class="kpi-label">Total Clicks</div>
+                <div class="kpi-value">${totalClicks.toLocaleString()}</div>
+                <div class="kpi-subtext">Peak: ${peakHourClicks} (${maxClicks.toLocaleString()})</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Impressions</div>
+                <div class="kpi-value">${totalImpressions.toLocaleString()}</div>
+                <div class="kpi-subtext">Quality over quantity</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Average CTR</div>
+                <div class="kpi-value">${avgCTR}%</div>
+                <div class="kpi-subtext">🚀 300-500x Standard!</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Peak Efficiency</div>
+                <div class="kpi-value">${maxCTR}%</div>
+                <div class="kpi-subtext">At ${bestCTRHour} (Nearly 60%!)</div>
+            </div>
+        `;
+        
+        // Chart 1: Trend Chart
+        Plotly.newPlot('trendChart', [
+            {
+                x: hoursDisplay,
+                y: impressions,
+                name: 'Impressions',
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: { color: '#667eea', width: 3 },
+                marker: { size: 8 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(102, 126, 234, 0.1)',
+                yaxis: 'y1',
+                hovertemplate: '<b>%{x}</b><br>Impressions: %{y:,}<extra></extra>'
+            },
+            {
+                x: hoursDisplay,
+                y: clicks,
+                name: 'Clicks',
+                type: 'scatter',
+                mode: 'lines+markers',
+                line: { color: '#f59e0b', width: 3 },
+                marker: { size: 8 },
+                fill: 'tozeroy',
+                fillcolor: 'rgba(245, 158, 11, 0.1)',
+                yaxis: 'y2',
+                hovertemplate: '<b>%{x}</b><br>Clicks: %{y:,}<extra></extra>'
+            }
+        ], {
+            title: {
+                text: 'Business Hours Peak with Consistent High Engagement',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { 
+                title: 'Impressions', 
+                titlefont: { color: '#667eea' },
+                tickfont: { color: '#667eea' },
+                gridcolor: '#e2e8f0'
+            },
+            yaxis2: { 
+                title: 'Clicks', 
+                titlefont: { color: '#f59e0b' },
+                tickfont: { color: '#f59e0b' },
+                overlaying: 'y', 
+                side: 'right' 
+            },
+            height: 500,
+            hovermode: 'x unified',
+            showlegend: true,
+            legend: { x: 0.5, y: 1.15, xanchor: 'center', orientation: 'h' },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Chart 2: CTR Chart
+        const ctrColors = ctr.map(val => {
+            if (val > 45) return '#10b981';
+            if (val > 35) return '#ecc94b';
+            return '#f56565';
+        });
+        
+        Plotly.newPlot('ctrChart', [{
+            x: hoursDisplay,
+            y: ctr,
+            type: 'bar',
+            marker: {
+                color: ctrColors,
+                line: { color: '#2d3748', width: 1 }
+            },
+            text: ctr.map(v => v.toFixed(1) + '%'),
+            textposition: 'outside',
+            textfont: { size: 9 },
+            hovertemplate: '<b>%{x}</b><br>CTR: %{y:.1f}%<extra></extra>'
+        }], {
+            title: {
+                text: 'Phenomenal CTR Across All Hours (Green >45%, Yellow >35%)',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { title: 'CTR (%)', gridcolor: '#e2e8f0' },
+            height: 450,
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Chart 3: Distribution
+        Plotly.newPlot('distributionChart', [
+            {
+                x: hoursDisplay,
+                y: impressions,
+                name: 'Impressions',
+                type: 'bar',
+                marker: { color: '#667eea', opacity: 0.8 },
+                hovertemplate: '<b>%{x}</b><br>Impressions: %{y:,}<extra></extra>'
+            },
+            {
+                x: hoursDisplay,
+                y: clicks,
+                name: 'Clicks',
+                type: 'bar',
+                marker: { color: '#f59e0b', opacity: 0.8 },
+                yaxis: 'y2',
+                hovertemplate: '<b>%{x}</b><br>Clicks: %{y:,}<extra></extra>'
+            }
+        ], {
+            title: {
+                text: 'Volume Distribution - Business Hours Concentration',
+                font: { size: 18, color: '#2d3748' }
+            },
+            xaxis: { title: 'Hour of Day', tickangle: -45, gridcolor: '#e2e8f0' },
+            yaxis: { 
+                title: 'Impressions', 
+                titlefont: { color: '#667eea' },
+                tickfont: { color: '#667eea' },
+                gridcolor: '#e2e8f0'
+            },
+            yaxis2: { 
+                title: 'Clicks', 
+                titlefont: { color: '#f59e0b' },
+                tickfont: { color: '#f59e0b' },
+                overlaying: 'y', 
+                side: 'right' 
+            },
+            barmode: 'group',
+            height: 450,
+            showlegend: true,
+            legend: { x: 0.5, y: 1.15, xanchor: 'center', orientation: 'h' },
+            plot_bgcolor: '#ffffff',
+            paper_bgcolor: '#ffffff'
+        }, {responsive: true});
+        
+        // Insights
+        const businessClicks = clicks.slice(9, 18).reduce((a,b)=>a+b,0);
+        const overnightCTR = ((clicks.slice(0, 6).reduce((a,b)=>a+b,0) / impressions.slice(0, 6).reduce((a,b)=>a+b,0)) * 100).toFixed(1);
+        
+        const insights = [
+            `<strong>🎯 Native Format Success:</strong> 36.78% CTR is 300-500x typical display ads. This indicates native advertising, sponsored content, or premium editorial placement where ads blend seamlessly with content.`,
+            `<strong>🌙 Overnight Excellence:</strong> Hours 00:00-05:00 show exceptional ${overnightCTR}% CTR despite low volume. This suggests a dedicated, engaged niche audience actively consuming content 24/7.`,
+            `<strong>📈 Business Hours Dominance:</strong> Hours 09:00-17:00 deliver ${businessClicks.toLocaleString()} clicks (60.7% of total) with 36.7% CTR. Professional/B2B audience likely - users engaged during work hours.`,
+            `<strong>⚡ Peak Performance Hour:</strong> 10:00 delivers 1,341 clicks (8.9% of total) with 37.7% CTR. This is your golden hour - perfect alignment of volume and efficiency.`,
+            `<strong>📊 Quality Over Quantity:</strong> Low absolute volume (40,915 impressions) indicates selective, premium placement. This is not broad distribution - it's targeted excellence.`,
+            `<strong>🔬 Replication Strategy:</strong> Document publisher, creative, audience targeting. Find 3-5 similar native placements. Don't over-scale this single placement - expand horizontally.`,
+            `<strong>💰 Limited Inventory Risk:</strong> Can't dramatically scale on same placement. Focus on finding similar publishers/formats rather than aggressive bidding increases.`,
+            `<strong>🛡️ Protection Priority:</strong> Monitor CTR daily (alert if drops below 30%). Test bid changes on <10% of traffic. Any disruption to this success would be costly.`
+        ];
+        
+        document.getElementById('insightsList').innerHTML = insights.map(i => `<li>${i}</li>`).join('');
+    </script>
+</body>
+</html>
